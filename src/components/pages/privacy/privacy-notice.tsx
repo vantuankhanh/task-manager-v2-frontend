@@ -98,7 +98,10 @@ const PrivacyNotice = () => {
           </h2>
           <p className="mt-3 text-gray-700">{content.sharedPartsText}</p>
           <p className="mt-3">
-            <a className="font-semibold text-blue-600 underline" href={iamPrivacyNoticeUrl}>
+            <a
+              className="font-semibold text-blue-600 underline"
+              href={language === "en" ? `${iamPrivacyNoticeUrl}?lang=en` : iamPrivacyNoticeUrl}
+            >
               {content.iamNoticeLinkLabel}
             </a>
           </p>
