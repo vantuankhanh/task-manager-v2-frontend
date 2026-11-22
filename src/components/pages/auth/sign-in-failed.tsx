@@ -1,7 +1,8 @@
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "rsuite";
 import { AuthHeader } from "@/components/pages/auth/auth-ui";
 import { signInUrl, signOut } from "@/libs/auth/session-store";
+import { privacyNoticePath } from "@/libs/privacy/privacy-notice";
 
 // Where a sign-in ends when it did not lead into the application. The
 // reason comes from the backend, as one of a few fixed words; anything else
@@ -23,9 +24,12 @@ const explanations: Record<string, { title: string; text: string }> = {
     title: "Another account uses this email",
     text: "This email address already belongs to an employee who signs in with a different account. Ask an owner for help.",
   },
+  // VTK IAM sends access_denied back also when the person declined this
+  // application's personal data notice (ADR-020, the IAM's
+  // docs/INTEGRATION.md section 5.3), so the page offers the notice.
   access_denied: {
     title: "No access",
-    text: "You do not have access to this application.",
+    text: "You declined this application's privacy notice, or you do not have access to this application. Read the notice, then try again to accept it.",
   },
 };
 
@@ -36,8 +40,9 @@ const generalExplanation = {
 
 const SignInFailed = () => {
   const [searchParams] = useSearchParams();
-  const explanation =
-    explanations[searchParams.get("reason") ?? ""] ?? generalExplanation;
+  const navigate = useNavigate();
+  const reason = searchParams.get("reason") ?? "";
+  const explanation = explanations[reason] ?? generalExplanation;
 
   return (
     <div className="w-screen h-screen">
@@ -56,6 +61,16 @@ const SignInFailed = () => {
             >
               Try again
             </Button>
+            {reason === "access_denied" && (
+              <Button
+                appearance="ghost"
+                color="blue"
+                block
+                onClick={() => navigate(privacyNoticePath)}
+              >
+                Read the notice
+              </Button>
+            )}
             {/* Signing out at the IAM is what lets someone pick another account. */}
             <Button appearance="ghost" color="blue" block onClick={signOut}>
               Sign out and use another account
