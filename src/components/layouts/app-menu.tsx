@@ -3,9 +3,11 @@ import {
   FaFolder as FolderFillIcon,
   FaCommentDots as Message,
   FaRightFromBracket as SignOut,
+  FaShieldHalved as PrivacyIcon,
   FaUser as UserInfoIcon,
 } from "react-icons/fa6";
 import { useRole } from "@/libs/hooks/use-user";
+import { privacyNoticePath } from "@/libs/privacy/privacy-notice";
 import { IMenuModel } from "@/libs/types/menu-model";
 import AppMenuitem from "@/components/layouts/app-menu-item";
 
@@ -45,6 +47,12 @@ const AppMenu = () => {
       <hr className="m-3" />
 
       <ul>
+        {/* The application's own personal data notice (ADR-020 of VTK IAM). */}
+        <AppMenuitem
+          label="Privacy notice"
+          icon={<PrivacyIcon />}
+          to={privacyNoticePath}
+        />
         <AppMenuitem label="Sign out" icon={<SignOut />} to="/auth/logout" />
       </ul>
     </div>
