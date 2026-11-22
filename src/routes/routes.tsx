@@ -14,6 +14,11 @@ const NotFound = lazy(() => import("@/components/pages/auth/not-found"));
 const SignInFailed = lazy(
   () => import("@/components/pages/auth/sign-in-failed"),
 );
+// Public, outside RequireLogin: VTK IAM links here before it signs anyone
+// in (ADR-020).
+const PrivacyNotice = lazy(
+  () => import("@/components/pages/privacy/privacy-notice"),
+);
 
 /* ----------------------------PAGE--------------------------------- */
 
@@ -62,6 +67,7 @@ const Router = () => {
         { path: "404", element: <NotFound /> },
       ],
     },
+    { path: "privacy", element: <PrivacyNotice /> },
     {
       path: "*",
       element: <Navigate to="/auth/404" replace />,
