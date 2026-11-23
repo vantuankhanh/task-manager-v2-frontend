@@ -1,6 +1,6 @@
 # CLAUDE.md – Task Manager v2 frontend (task-management-v2/front-end)
 
-Cập nhật lần cuối: 2026-11-23 (ADR-020 của VTK IAM: trang công khai `/privacy` tiếng Việt và tiếng Anh, phiên bản `2026-11-22`, liên kết ở chân trang, menu bên trái và trang đăng nhập, nút "Read the notice" khi `access_denied`; đã commit trên `main` local `d2bd8bb` đến `dcabb47`, chưa push).
+Cập nhật lần cuối: 2026-11-23 (D49 (c) của VTK IAM: thông báo `/privacy` thêm mục nhật ký máy chủ (dữ liệu được lưu và thời gian lưu, tối đa 14 ngày), `privacyNoticeVersion` vẫn `2026-11-22` vì thông báo chưa triển khai; đã làm trong working tree, chưa commit. Trước đó: ADR-020 của VTK IAM: trang công khai `/privacy` tiếng Việt và tiếng Anh, phiên bản `2026-11-22`, liên kết ở chân trang, menu bên trái và trang đăng nhập, nút "Read the notice" khi `access_denied`; đã commit trên `main` local `d2bd8bb` đến `dcabb47`, chưa push).
 
 ## 1. Quy tắc
 
@@ -20,5 +20,6 @@ Lệnh: `pnpm lint`, `pnpm build` (gồm `tsc --b`).
 ## 3. Tiến độ
 
 - Xong: đăng nhập chỉ qua VTK IAM (2026-10-16).
+- Xong, chưa commit (2026-11-23): D49 (c) của VTK IAM: `/privacy` nêu nhật ký máy chủ ở mục dữ liệu được lưu và mục thời gian lưu (tối đa 14 ngày); khớp với backend sau thay đổi `requestLogger`. Giữ phiên bản `2026-11-22` cho tới khi triển khai.
 - Xong, chưa push (2026-11-23): ADR-020 của VTK IAM, phần ứng dụng: trang `/privacy`, liên kết ở chân trang, menu và trang đăng nhập, "Read the notice" cho `access_denied`.
 - Sau khi triển khai: chủ dự án đặt URL và phiên bản `2026-11-22` cho `taskmanager-v2` ở console IAM.
