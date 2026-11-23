@@ -72,9 +72,10 @@ const vietnameseContent: PrivacyNoticeContent = {
         "Công việc: nội dung do chủ nhóm viết, ngày bắt đầu và kết thúc, trạng thái, người sửa gần nhất.",
         "Tin nhắn: nội dung, người gửi, người nhận và thời điểm gửi. Tin nhắn được lưu dạng văn bản trong cơ sở dữ liệu, không mã hóa đầu cuối.",
         "Phiên đã kết thúc: khi bạn đăng xuất hoặc bị khóa ở VTK IAM, ứng dụng ghi mã phiên, mã tài khoản VTK IAM và thời điểm, để từ chối phiên đó ngay.",
+        "Nhật ký máy chủ: phương thức, đường dẫn, mã trả về và thời gian xử lý của từng yêu cầu (không ghi phần query của các trang đăng nhập), thông điệp của từng lần trả lời, các lỗi, mã nhân viên hoặc mã tài khoản VTK IAM trong một số dòng (khi mở hoặc đóng kết nối trò chuyện, khi nhận thông báo xóa tài khoản). Nhật ký của ứng dụng không ghi email, họ tên và địa chỉ IP; nhật ký truy cập của máy chủ web nginx ghi địa chỉ IP, thời điểm, đường dẫn và trình duyệt.",
       ],
       paragraphs: [
-        "Ứng dụng không lưu mật khẩu, ảnh, ngày sinh hay địa chỉ IP, và không nhận tệp tải lên. Nội dung công việc và tin nhắn là văn bản tự do: đừng viết vào đó dữ liệu nhạy cảm của bạn hay của người khác.",
+        "Ứng dụng không lưu mật khẩu, ảnh, ngày sinh hay địa chỉ IP (ngoài nhật ký truy cập của máy chủ web nêu trên), và không nhận tệp tải lên. Nội dung công việc và tin nhắn là văn bản tự do: đừng viết vào đó dữ liệu nhạy cảm của bạn hay của người khác.",
       ],
     },
     {
@@ -110,6 +111,7 @@ const vietnameseContent: PrivacyNoticeContent = {
         "Muốn xóa cả công việc và tin nhắn của bạn, hãy nhờ chủ nhóm xóa bạn khỏi nhóm: xóa hẳn một hồ sơ thành viên thì công việc và tin nhắn của người đó bị xóa theo. Bạn cũng có thể gửi yêu cầu theo thông báo của VTK IAM.",
         "Sau khi rút lại đồng ý, tài khoản VTK IAM của bạn vẫn còn nhưng bạn không còn là thành viên. Muốn dùng lại, chủ nhóm phải thêm bạn lại; công việc và tin nhắn cũ không được gắn lại.",
         "Bản sao lưu: cơ sở dữ liệu được sao lưu và mã hóa mỗi đêm; 7 bản gần nhất được giữ trên máy chủ, và mỗi bản được sao sang Cloudflare R2, vị trí lưu do Cloudflare chọn, và giữ ở đó 14 ngày. Dữ liệu đã xóa có thể còn trong bản sao lưu tới 15 ngày.",
+        "Nhật ký máy chủ: nhật ký của ứng dụng và nhật ký truy cập của máy chủ web nginx được giữ tối đa 14 ngày rồi tự xóa.",
       ],
     },
     {
@@ -173,9 +175,10 @@ const englishContent: PrivacyNoticeContent = {
         "Tasks: the text the team owner writes, start and end dates, status, and who changed it last.",
         "Messages: the text, the sender, the recipient and when it was sent. Messages are stored as text in the database, without end-to-end encryption.",
         "Ended sessions: when you sign out or are locked at VTK IAM, the application records the session id, the VTK IAM account id and the time, to refuse that session at once.",
+        "Server logs: the method, path, status code and processing time of each request (the query of the sign-in pages is not written), the message of each reply, errors, and the employee id or VTK IAM account id on some lines (when a chat connection opens or closes, when an account deletion notice arrives). The application's logs do not contain email addresses, names or IP addresses; the access log of the nginx web server records the IP address, the time, the path and the browser.",
       ],
       paragraphs: [
-        "The application keeps no password, photo, date of birth or IP address, and takes no uploaded files. Tasks and messages are free text: do not write sensitive data about yourself or others in them.",
+        "The application keeps no password, photo, date of birth or IP address (apart from the access log of the web server named above), and takes no uploaded files. Tasks and messages are free text: do not write sensitive data about yourself or others in them.",
       ],
     },
     {
@@ -211,6 +214,7 @@ const englishContent: PrivacyNoticeContent = {
         "To have your tasks and messages deleted too, ask the team owner to remove you from the team: removing a member profile deletes that person's tasks and messages with it. You can also send a request as the VTK IAM notice describes.",
         "After you withdraw your consent, your VTK IAM account goes on, but you are no longer a member. To use the application again, the team owner has to add you again; the old tasks and messages are not linked back.",
         "Backups: the database is backed up and encrypted every night; the 7 newest are kept on the server, and each one is copied to Cloudflare R2, at a location Cloudflare chooses, and kept there for 14 days. Deleted data may remain in backups for up to 15 days.",
+        "Server logs: the application's logs and the access logs of the nginx web server are kept for at most 14 days and then deleted automatically.",
       ],
     },
     {
