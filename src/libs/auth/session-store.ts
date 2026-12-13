@@ -1,4 +1,6 @@
 import axios, { AxiosError } from "axios";
+import { forgetPutOffAnswers } from "@/libs/auth/put-off-answers";
+import { runWithSessionLock } from "@/libs/auth/session-lock";
 import { IRefreshTokenDecodeModel } from "@/libs/types/refresh-token-decode-model";
 
 // Who is signed in. VTK IAM signs people in.
@@ -52,9 +54,16 @@ export const refusalReasonOf = (error: unknown): RefusalReason | null => {
   return isRefusalReason(reason) ? reason : null;
 };
 
-export const markSignedOut = () => setSessionState({ status: "signed-out" });
-export const markRefused = (reason: RefusalReason) =>
+// Both end the session of this person here, so what they put off with "Cancel"
+// must not silence the next person in this tab (ADR-021 of VTK IAM).
+export const markSignedOut = () => {
+  forgetPutOffAnswers();
+  setSessionState({ status: "signed-out" });
+};
+export const markRefused = (reason: RefusalReason) => {
+  forgetPutOffAnswers();
   setSessionState({ status: "refused", reason });
+};
 
 // One refresh at a time: a burst of requests that all find the access token
 // expired share it.
@@ -62,8 +71,13 @@ let refreshInProgress: Promise<void> | null = null;
 
 /** Asks the backend for a new access token cookie. Rejects when the session is over. */
 export const refreshSession = (): Promise<void> => {
-  refreshInProgress ??= axios
-    .post(`${apiBaseUrl}/auth/refresh`, null, { withCredentials: true })
+  refreshInProgress ??= runWithSessionLock(() =>
+    // With a timeout: a hung request would hold the lock in every tab.
+    axios.post(`${apiBaseUrl}/auth/refresh`, null, {
+      withCredentials: true,
+      timeout: 15000,
+    }),
+  )
     .then(() => undefined)
     .finally(() => {
       refreshInProgress = null;
@@ -124,9 +138,14 @@ export const signInUrl = (
 export const signOut = async () => {
   let redirectUrl = "/auth/login";
   try {
-    const answer = await axios.post(`${apiBaseUrl}/auth/logout`, null, {
-      withCredentials: true,
-    });
+    // Under the session lock, so a refresh under way cannot set new cookies
+    // after the sign-out cleared them.
+    const answer = await runWithSessionLock(() =>
+      axios.post(`${apiBaseUrl}/auth/logout`, null, {
+        withCredentials: true,
+        timeout: 15000,
+      }),
+    );
     if (typeof answer.data?.redirectUrl === "string") {
       redirectUrl = answer.data.redirectUrl;
     }
