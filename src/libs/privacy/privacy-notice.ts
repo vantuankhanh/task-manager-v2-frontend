@@ -6,7 +6,7 @@
 // second change on one day). Change it together with the text, deploy, and
 // only then set the same version in the IAM console: a version set first
 // would ask people to accept a text they cannot read yet.
-export const privacyNoticeVersion = "2026-11-22";
+export const privacyNoticeVersion = "2026-12-14";
 
 export const privacyNoticePath = "/privacy";
 

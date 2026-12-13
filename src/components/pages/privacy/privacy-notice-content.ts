@@ -93,7 +93,7 @@ const vietnameseContent: PrivacyNoticeContent = {
       heading: "3. Ai thấy và ai nhận dữ liệu",
       items: [
         "Trong nhóm: mọi thành viên đã đăng nhập đọc được danh sách thành viên (họ tên, email, số điện thoại, địa chỉ, vai trò, trạng thái); màn hình trò chuyện hiện họ tên và email. Chủ nhóm xem và sửa mọi công việc; thành viên xem công việc của mình. Một tin nhắn chỉ hai người trong cuộc trò chuyện đọc được trong ứng dụng.",
-        "VTK IAM (cùng người chịu trách nhiệm): ứng dụng gửi token đăng nhập của bạn tới VTK IAM để hỏi email đã xác minh. VTK IAM báo cho ứng dụng khi phiên của bạn kết thúc, khi bạn rút lại đồng ý và khi tài khoản bị xóa.",
+        "VTK IAM (cùng người chịu trách nhiệm): ứng dụng gửi token đăng nhập của bạn tới VTK IAM để hỏi email đã xác minh. Mỗi lần bạn mở ứng dụng hoặc quay lại thẻ, ứng dụng cũng hỏi VTK IAM các phiên bản thông báo bạn đã đồng ý; khi bạn bấm \"Got it\", VTK IAM ghi lại sự đồng ý đó. VTK IAM báo cho ứng dụng khi phiên của bạn kết thúc, khi bạn rút lại đồng ý và khi tài khoản bị xóa.",
         "Mailtrap (dịch vụ gửi email, Hoa Kỳ): khi chủ nhóm thêm bạn, ứng dụng gửi qua Mailtrap một thư mời tới email của bạn. Mailtrap nhận địa chỉ email đó và nội dung thư, gồm chính địa chỉ email đó và địa chỉ của ứng dụng. Ứng dụng không gửi thư nào khác.",
         "Cloudflare, Inc. (Hoa Kỳ): mọi truy cập tới trang và API của ứng dụng đi qua Cloudflare, nên Cloudflare thấy địa chỉ IP, trình duyệt và các yêu cầu bạn gửi. Bản sao lưu đã mã hóa của cơ sở dữ liệu lưu trên Cloudflare R2, vị trí lưu do Cloudflare chọn.",
       ],
@@ -118,14 +118,14 @@ const vietnameseContent: PrivacyNoticeContent = {
       id: "privacy-cookies",
       heading: "5. Cookie",
       paragraphs: [
-        "Đăng nhập dùng các cookie httpOnly của API (access_token, refresh_token, iam_id_token, iam_login), chỉ để giữ phiên đăng nhập; trang web không đọc được chúng. Trang không lưu gì trong bộ nhớ của trình duyệt (localStorage, sessionStorage). Không có cookie quảng cáo hay phân tích.",
+        "Đăng nhập dùng các cookie httpOnly của API (access_token, refresh_token, iam_id_token, iam_login), chỉ để giữ phiên đăng nhập; trang web không đọc được chúng. Trang không lưu gì trong localStorage. Khi bạn bấm \"Cancel\" ở hộp báo phiên bản mới của thông báo này, của thông báo VTK IAM hay của ứng dụng, trang ghi phiên bản đã để sau vào sessionStorage của thẻ đang mở để không hỏi lại trong thẻ đó; dữ liệu này không được gửi đi đâu và mất khi bạn đóng thẻ hoặc đăng xuất. Không có cookie quảng cáo hay phân tích.",
       ],
     },
     {
       id: "privacy-changes",
       heading: "6. Thay đổi thông báo",
       paragraphs: [
-        "Khi thông báo đổi, phiên bản ở đầu trang đổi theo, và VTK IAM hỏi bạn đồng ý với phiên bản mới ở lần đăng nhập kế tiếp. Người đang dùng ứng dụng được hỏi trong khoảng 10 phút.",
+        "Khi thông báo đổi, phiên bản ở đầu trang đổi theo, và ứng dụng hỏi bạn đồng ý với phiên bản mới bằng một hộp thông báo khi bạn mở ứng dụng hoặc quay lại thẻ, không cần đăng nhập lại; câu trả lời được ghi ở VTK IAM.",
       ],
     },
   ],
@@ -196,7 +196,7 @@ const englishContent: PrivacyNoticeContent = {
       heading: "3. Who sees and who receives data",
       items: [
         "Within the team: every signed-in member can read the member list (name, email, phone number, address, role, status); the chat screen shows names and emails. The team owner sees and changes every task; a member sees their own tasks. A message can be read in the application only by the two people of that conversation.",
-        "VTK IAM (the same responsible person): the application sends your sign-in token to VTK IAM to ask for your verified email. VTK IAM tells the application when your session ends, when you withdraw your consent and when the account is deleted.",
+        "VTK IAM (the same responsible person): the application sends your sign-in token to VTK IAM to ask for your verified email. Each time you open the application or return to its tab, it also asks VTK IAM which notice versions you have agreed to; when you press \"Got it\", VTK IAM records that consent. VTK IAM tells the application when your session ends, when you withdraw your consent and when the account is deleted.",
         "Mailtrap (email delivery, United States): when the team owner adds you, the application sends an invitation to your email address through Mailtrap. Mailtrap receives that address and the text of the email, which contains the same address and the address of the application. The application sends no other email.",
         "Cloudflare, Inc. (United States): every visit to the pages and the API of the application passes through Cloudflare, so Cloudflare sees your IP address, browser and the requests you send. The encrypted backups of the database are stored on Cloudflare R2, at a location Cloudflare chooses.",
       ],
@@ -221,14 +221,14 @@ const englishContent: PrivacyNoticeContent = {
       id: "privacy-cookies",
       heading: "5. Cookies",
       paragraphs: [
-        "Signing in uses httpOnly cookies of the API (access_token, refresh_token, iam_id_token, iam_login), only to keep you signed in; the web page cannot read them. The page stores nothing in the browser's storage (localStorage, sessionStorage). There are no advertising or analytics cookies.",
+        "Signing in uses httpOnly cookies of the API (access_token, refresh_token, iam_id_token, iam_login), only to keep you signed in; the web page cannot read them. The page stores nothing in localStorage. When you press \"Cancel\" on a dialog about a new version of this notice, of the VTK IAM notice or of the application, the page writes the version you put off to the sessionStorage of that tab, so the tab does not ask again; it is not sent anywhere and is gone when you close the tab or sign out. There are no advertising or analytics cookies.",
       ],
     },
     {
       id: "privacy-changes",
       heading: "6. Changes to this notice",
       paragraphs: [
-        "When the notice changes, the version at the top of the page changes, and VTK IAM asks you to accept the new version at your next sign-in. People who are using the application are asked within about 10 minutes.",
+        "When the notice changes, the version at the top of the page changes, and the application asks you in a dialog to agree to the new version when you open it or return to its tab, without signing in again; VTK IAM records your answer.",
       ],
     },
   ],
