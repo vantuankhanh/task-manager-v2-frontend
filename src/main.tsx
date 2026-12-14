@@ -15,7 +15,10 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <Provider store={store}>
-    <BrowserRouter>
+    {/* React Router 7 navigates inside a React transition by default, which
+        keeps the old page on screen, without the loading text, while the code
+        of the next page downloads. */}
+    <BrowserRouter useTransitions={false}>
       <Suspense fallback={<LoadingLazy />}>
         <App />
       </Suspense>
